@@ -15,6 +15,27 @@ Seeds 42, 123, 456, 789, and 1024 obtained 97.36%, 97.59%, 97.52%, 97.57%, and 9
 
 The full [summary](validation/validation_summary.csv) and [per-seed measurements](validation/all_validation_per_seed.csv) include all 12 alternatives and the previous calibrated comparator. The selected row is labeled `service_2048`. The membership metric is an empirical logistic audit of probability outputs. PUE requires a separate audit-evidence input and was left unscored.
 
+## Matched privacy budgets
+
+We fixed the selected `service_2048` rule, input fields, seeds, synthetic training schedule and validation flows before running the ε = 1 comparison. The budget changes count noise and the corresponding noise-scale term in the base estimator. Each model used 1,200 synthetic training updates. The table reports mean ± sample standard deviation across the five fits.
+
+| Per-fit budget | Balanced accuracy (%) | Macro-F1 | Macro AUROC | Output-based MIA AUC |
+| --- | ---: | ---: | ---: | ---: |
+| ε ≤ 0.114 | 97.491 ± 0.099 | 0.6221 ± 0.0074 | 0.99765 ± 0.00014 | 0.4992 ± 0.0037 |
+| ε ≤ 1 | 98.238 ± 0.174 | 0.6502 ± 0.0009 | 0.99861 ± 0.00011 | 0.4994 ± 0.0021 |
+
+Both rows use δ = 0 for a single fitted mechanism under prepared-flow adjacency. The ε = 1 run allocates one quarter of the budget to each common-class table, one half to each rare-class pair table, and fractions 94/114 and 20/114 to the two calibration releases. Disjoint partitions and conservative geometric rounding give a maximum of 0.9999834 per fit. Validation-informed method selection, metric release, and composition across multiple fits are outside this bound.
+
+Download the [full-precision summaries](validation/matched_budget_summary.csv), [per-seed metrics and class recalls](validation/matched_budget_per_seed.csv), [confusion matrices](validation/matched_confusion_matrices.json), and [ε = 1 run configuration and input hashes](validation/epsilon_1_config.json). The [run logs](run_logs/) contain the ε = 1 training and checkpoint replay output and the archived ε = 0.114 base, routed evaluation and routed replay output. Logs record seed-level progress. The ε = 1 replay recomputed the metrics and checked each confusion matrix against the saved counts. All five ε = 1 fits exceeded 97.89% on validation. An independent test evaluation is needed to compare against the manuscript's test result.
+
+After preparing both inputs with the commands below, run the matched classifier from this directory. Each new training run requires an unused output directory.
+
+```bash
+python run_matched_budget.py --epsilon 1 --output runs/epsilon_1
+python run_matched_budget.py --epsilon 1 --output runs/epsilon_1 --verify
+python run_matched_budget.py --epsilon 0.114 --output runs/epsilon_0114
+```
+
 ## Model and privacy unit
 
 The base student uses seven flow fields and learns from synthetic examples generated from private count tables. A stable hash of source-row ID partitions the prepared training set into disjoint model-training and calibration subsets. On calibration flows, destination port nominates Brute Force for FTP/SSH, Web Attack for HTTP/HTTPS, and Botnet otherwise. Two-direction TCP window signatures provide evidence for Botnet. Packet-length signatures provide evidence for Brute Force and Web Attack. Two additional input fields are the backward initial TCP window and minimum forward packet length. The corrected classifier retains the base prediction unless the privatized class-normalized counts support a change. Source-row IDs serve only to reconstruct dataset partitions.

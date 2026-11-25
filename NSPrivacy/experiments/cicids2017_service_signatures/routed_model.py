@@ -41,11 +41,11 @@ def key(raw,extra,t,names,method,width):
         k[web]=hash_fields(raw[web],extra[web],'web_response')
     return (k%width).astype(int)
 
-def release(keys,t,y,width):
+def release(keys,t,y,width,epsilon=.114):
     shape=(8,8,width)
     ids=(t*8+y)*width+keys
-    return dict(table=noisy(np.bincount(ids,minlength=np.prod(shape)).reshape(shape),.094),
-                totals=noisy(np.bincount(y,minlength=8),.02))
+    return dict(table=noisy(np.bincount(ids,minlength=np.prod(shape)).reshape(shape),epsilon*(94/114)),
+                totals=noisy(np.bincount(y,minlength=8),epsilon*(20/114)))
 
 def corrected(s,t,keys,table,totals,names):
     # Use a lower-bound estimate for each target's mass. Compare against the
@@ -68,7 +68,7 @@ def corrected(s,t,keys,table,totals,names):
     out[idx[take],t[take]]=s[idx[take],alt[take]]+np.minimum(6,ratio[take])
     return softmax(out,axis=1)
 
-def run(args):
+def run(args,epsilon=.114,variants=None):
     root=args.root;root.mkdir(exist_ok=True)
     with np.load(args.data) as d,np.load(args.extra) as a:
         y=d['y_val'].astype(int);yt=d['y_train'].astype(int);names=d['classes'].tolist()
@@ -86,13 +86,13 @@ def run(args):
     rows=[]
     for seed in net.SEEDS:
         with np.load(args.base/f'common_{seed}.npz') as h,np.load(args.base/f'pairs_{seed}.npz') as p:
-            tree=make_tree(dict(h),dict(p),names,widths,False)
+            tree=make_tree(dict(h),dict(p),names,widths,False,epsilon)
         with np.load(args.base/f'model_{seed}.npz') as m: s=logits(tree,dict(m),codes)
-        for name,width in [('service_256',256),('service_2048',2048),('web_response',2048)]:
+        for name,width in variants or [('service_256',256),('service_2048',2048),('web_response',2048)]:
             path=root/f'{name}_{seed}.npz'
             if not path.exists():
                 if args.verify:raise FileNotFoundError(path)
-                with path.with_suffix('.tmp').open('wb') as f:np.savez_compressed(f,**release(key(xc,at,t,names,name,width),t,yt[sel],width))
+                with path.with_suffix('.tmp').open('wb') as f:np.savez_compressed(f,**release(key(xc,at,t,names,name,width),t,yt[sel],width,epsilon))
                 path.with_suffix('.tmp').replace(path)
             with np.load(path) as tab: prob=corrected(s,te,key(xe,ae,te,names,name,width),tab['table'],tab['totals'],names)
             st,cm=metrics(prob,y,non,names)

@@ -1,0 +1,14 @@
+{"data_sha256": "e9dc8e1ed181251bb067390b18cbbc6691575c81da640bace67e78b0bf840ef2", "delta": 0, "epsilon_target": 1.0, "extra_sha256": "74f03c778d11ed1bee34c21c05613af80d748e739cfe2125c12d1def5f596066", "method": "service_2048", "partition_epsilon": {"calibration": 0.9999833964688596, "common": 0.9999598837618141, "rare": 0.9999795377532941}, "per_fit_bound": 0.9999833964688596, "seeds": [42, 123, 456, 789, 1024], "split": "validation", "synthetic_batch": 192, "synthetic_updates": 1200}
+Python 3.12.14 NumPy 2.3.5 SciPy 1.17.0 scikit-learn 1.8.0
+Saved base model for seed 42
+Saved base model for seed 123
+Saved base model for seed 456
+Saved base model for seed 789
+Saved base model for seed 1024
+method seed validation_BA_pct macro_F1
+service_2048 42 98.142 0.65
+service_2048 123 98.411 0.65
+service_2048 456 98.323 0.651
+service_2048 789 98.33 0.651
+service_2048 1024 97.982 0.649
+Completed five fits in 25.2 seconds

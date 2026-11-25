@@ -80,7 +80,7 @@ The manuscript result records are indexed in [`NSPrivacy/reported_results/RESULT
 
 ## Follow-up CIC-IDS2017 experiment
 
-A service-specific correction to a privately distilled classifier reached **97.49% ± 0.10% validation balanced accuracy** across five seeds at a per-fit training budget of ε ≤ 0.114. The study uses eight classes and was selected from 12 exploratory alternatives. See the [experiment, per-seed results, and reproduction commands](NSPrivacy/experiments/cicids2017_service_signatures/).
+The CIC-IDS2017 service-signature classifier reached **98.24% ± 0.17% validation balanced accuracy at ε ≤ 1** and **97.49% ± 0.10% at ε ≤ 0.114**, over the same five seeds and eight classes. These are exploratory validation results for private count-table distillation. See the [matched experiment, per-seed measurements and run logs](NSPrivacy/experiments/cicids2017_service_signatures/#matched-privacy-budgets).
 
 ## Data availability
 

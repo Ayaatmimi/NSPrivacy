@@ -49,10 +49,10 @@ def table_counts(c, y, names, widths):
             result[f't_{label}_{j}'] = np.bincount(cells, minlength=height*width).reshape(height,width)
     return result
 
-def privatize(counts):
+def privatize(counts, noise=net.geometric):
     tables = {}
     for k, counts_j in counts.items():
-        noisy = counts_j + net.geometric(counts_j.shape) - net.geometric(counts_j.shape)
+        noisy = counts_j + noise(counts_j.shape) - noise(counts_j.shape)
         if noisy.shape[0] == 1:
             freq = np.maximum(0,noisy)+1.
         else:

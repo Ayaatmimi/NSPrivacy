@@ -6,10 +6,10 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 from dependency_distillation import CONDITIONAL_CLASSES, privatize, table_counts
-from paired_study import encode, make_tree, net, release_pairs, split_ids
+from paired_study import encode, geometric, make_tree, net, release_pairs, split_ids
 
 
-def train(data, output):
+def train(data, output, epsilon=.114):
     with np.load(data, allow_pickle=False) as arrays:
         if arrays['features'].tolist() != net.FIELDS:
             raise ValueError('Expected the seven benchmark fields in their saved order')
@@ -25,9 +25,9 @@ def train(data, output):
     }
     output.mkdir(parents=True, exist_ok=False)
     for seed in net.SEEDS:
-        pairs = release_pairs(codes, labels, names, widths)
-        common = privatize(common_counts)
-        tree = make_tree(common, pairs, names, widths, False)
+        pairs = release_pairs(codes, labels, names, widths, epsilon)
+        common = privatize(common_counts, noise=lambda shape: geometric(shape, epsilon / 4))
+        tree = make_tree(common, pairs, names, widths, False, epsilon)
         weights = net.fit(tree, seed, draw_batch=lambda model, rng: model.draw(rng))
         np.savez_compressed(output / f'pairs_{seed}.npz', **pairs)
         np.savez_compressed(output / f'common_{seed}.npz', **common)

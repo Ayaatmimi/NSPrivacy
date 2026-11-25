@@ -1,0 +1,23 @@
+{
+  "method": "service_2048",
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1024
+  ],
+  "split": "validation",
+  "epsilon_target": 1.0,
+  "delta": 0,
+  "synthetic_updates": 1200,
+  "synthetic_batch": 192,
+  "data_sha256": "e9dc8e1ed181251bb067390b18cbbc6691575c81da640bace67e78b0bf840ef2",
+  "extra_sha256": "74f03c778d11ed1bee34c21c05613af80d748e739cfe2125c12d1def5f596066",
+  "partition_epsilon": {
+    "common": 0.9999598837618141,
+    "rare": 0.9999795377532941,
+    "calibration": 0.9999833964688596
+  },
+  "per_fit_bound": 0.9999833964688596
+}

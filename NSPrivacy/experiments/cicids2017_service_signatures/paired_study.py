@@ -47,7 +47,7 @@ def split_ids(ids):
     x=(x^(x>>27))*np.uint64(0x94d049bb133111eb)
     return ((x^(x>>31))%3)==0
 
-def release_pairs(train,y,names,widths):
+def release_pairs(train,y,names,widths,epsilon=.114):
     tables={}
     for name in sorted(ACTIVE):
         label=names.index(name)
@@ -55,12 +55,12 @@ def release_pairs(train,y,names,widths):
         for a,b in PAIRS:
             shape=(widths[a],widths[b])
             raw=np.bincount(c[:,a]*shape[1]+c[:,b],minlength=math.prod(shape)).reshape(shape)
-            tables[f'{label}_{a}_{b}']=noisy(raw,.057)
+            tables[f'{label}_{a}_{b}']=noisy(raw,epsilon/2)
     return tables
 
-def make_tree(common,pairs,names,widths,adaptive):
+def make_tree(common,pairs,names,widths,adaptive,epsilon=.114):
     tables=dict(common)
-    scale=1/math.log(65536/math.ceil(65536*math.exp(-.057)))
+    scale=1/math.log(65536/math.ceil(65536*math.exp(-epsilon/2)))
     for label,name in enumerate(names):
         if name in CONDITIONAL_CLASSES: continue
         for a,b in PAIRS:
