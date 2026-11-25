@@ -78,6 +78,10 @@ For the five manuscript seeds, use [`run_seeds.py`](NSPrivacy/experiments/run_se
 
 The manuscript result records are indexed in [`NSPrivacy/reported_results/RESULTS_INDEX.md`](NSPrivacy/reported_results/RESULTS_INDEX.md). They cover the CIC-IDS2017 and MIMIC-IV comparisons, per-class recall, ablation study, membership-inference evaluation, PUE analysis, hyperparameter sensitivity, training dynamics, and computational cost.
 
+## Follow-up CIC-IDS2017 experiment
+
+A service-specific correction to a privately distilled classifier reached **97.49% ± 0.10% validation balanced accuracy** across five seeds at a per-fit training budget of ε ≤ 0.114. The study uses eight classes and was selected from 12 exploratory alternatives. See the [experiment, per-seed results, and reproduction commands](NSPrivacy/experiments/cicids2017_service_signatures/).
+
 ## Data availability
 
 The repository does not redistribute CIC-IDS2017 or MIMIC-IV. Users should obtain each dataset from its official source and follow the applicable access and data-use requirements.

@@ -1,0 +1,13 @@
+__pycache__/
+*.npz
+*.npy
+*.log
+base/
+results/
+routed_results/
+signature_results/
+service_results/
+.venv/
+all_validation_per_seed.csv
+validation_summary.csv
+!validation/*.csv
