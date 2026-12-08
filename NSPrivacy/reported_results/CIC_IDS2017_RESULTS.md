@@ -1,5 +1,7 @@
 # Reported Results on CIC-IDS2017
 
+> Archived experiment record. For the current CIC-IDS2017 test experiment, see the [test results](../experiments/cicids2017_service_signatures/TEST_RESULTS.md) and [reproduction commands](../experiments/cicids2017_service_signatures/TEST_REPRODUCTION.md).
+
 These are the frozen results reported in the IEEE TKDE manuscript. They represent the original experimental records and must not be overwritten by later development or verification runs.
 
 ## Main Results

@@ -1,5 +1,7 @@
 # Ablation Results on CIC-IDS2017
 
+> Archived experiment record. For the current CIC-IDS2017 test experiment, see the [test results](../experiments/cicids2017_service_signatures/TEST_RESULTS.md) and [reproduction commands](../experiments/cicids2017_service_signatures/TEST_REPRODUCTION.md).
+
 Each row removes one component from NSPrivacy at \(\varepsilon=0.114\).
 Representation dispersion (`STD`) is the mean feature-wise standard deviation
 of the protected representation.

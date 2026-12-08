@@ -1,5 +1,7 @@
 # Reproducibility Guide
 
+For the current CIC-IDS2017 test experiment, see the [training and evaluation commands](NSPrivacy/experiments/cicids2017_service_signatures/TEST_REPRODUCTION.md) and [test results](NSPrivacy/experiments/cicids2017_service_signatures/TEST_RESULTS.md).
+
 ## Environment
 
 The automated workflow uses Python 3.11 and the package versions pinned in `NSPrivacy/requirements.txt`.

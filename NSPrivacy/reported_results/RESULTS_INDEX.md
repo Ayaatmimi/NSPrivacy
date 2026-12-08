@@ -1,5 +1,7 @@
 # NSPrivacy Reported Results
 
+> Archived experiment record. For the current CIC-IDS2017 test experiment, see the [test results](../experiments/cicids2017_service_signatures/TEST_RESULTS.md) and [reproduction commands](../experiments/cicids2017_service_signatures/TEST_REPRODUCTION.md).
+
 These files provide a readable record of the quantitative results reported in the current IEEE TKDE manuscript.
 
 - [CIC-IDS2017 main results and privacy-budget analysis](CIC_IDS2017_RESULTS.md)

@@ -1,5 +1,7 @@
 # Paper-to-Code Map
 
+For the current CIC-IDS2017 test experiment, see the [training and evaluation commands](NSPrivacy/experiments/cicids2017_service_signatures/TEST_REPRODUCTION.md) and [test results](NSPrivacy/experiments/cicids2017_service_signatures/TEST_RESULTS.md).
+
 This page maps the main manuscript components to their public implementation and documentation.
 
 | Manuscript component | Repository location |

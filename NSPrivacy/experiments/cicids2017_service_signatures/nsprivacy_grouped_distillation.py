@@ -74,7 +74,7 @@ def initialize(rng):
     return p
 
 
-def forward(p,x):
+def forward(p,x, *, use_mask=True):
     cache = []
     for name in ('e1','e2','e3'):
         h = x @ p[name] + p[name+'b']
@@ -85,18 +85,18 @@ def forward(p,x):
         cache.append((name,x,n,inv,a))
         x = a
     m = np.maximum(x@p['m1']+p['m1b'],0)
-    gate = expit(m@p['m2']+p['m2b'])
+    gate = expit(m@p['m2']+p['m2b']) if use_mask else np.ones_like(x)
     z = x*gate
     return z@p['h']+p['hb'], (cache,x,m,gate,z)
 
 
-def gradients(p,x,y,target,rng,design,warm):
-    clean,(cache,h,m,gate,z) = forward(p,x)
+def gradients(p,x,y,target,rng,design,warm, *, use_mask=True, perturbation=.1):
+    clean,(cache,h,m,gate,z) = forward(p,x,use_mask=use_mask)
     r = np.arange(len(y))
     err = softmax(clean,axis=1)
     err[r,y] -= 1
     # Same detached sensitivity-scaled representation perturbation as the lab forward.
-    z = z + .1*np.abs(err @ p['h'].T)*rng.standard_normal(z.shape,dtype=np.float32)
+    z = z + perturbation*np.abs(err @ p['h'].T)*rng.standard_normal(z.shape,dtype=np.float32)
     student = z@p['h']+p['hb']
     d = softmax(student,axis=1)-softmax(target,axis=1)
     # Regression to centered teacher logits retains the margins on uncertain examples.
@@ -122,14 +122,18 @@ def gradients(p,x,y,target,rng,design,warm):
     return g
 
 
-def fit(tables,seed,draw_batch=draw):
+def fit(tables,seed,draw_batch=draw, *, use_mask=True, perturbation=.1,
+        design=1e-3, mask_updates=240, on_step=None):
     rng = np.random.default_rng(seed)
     p = initialize(rng)
     first = {k:np.zeros_like(v) for k,v in p.items()}
     second = {k:np.zeros_like(v) for k,v in p.items()}
+    if on_step is not None:
+        on_step(0, p)
     for step in range(1,STEPS+1):
         x,y,target = draw_batch(tables,rng)
-        g = gradients(p,x,y,target,rng,1e-3*min(1,step/(STEPS*.2)),step<=STEPS*.2)
+        g = gradients(p,x,y,target,rng,design*min(1,step/(STEPS*.2)),
+                      use_mask and step<=mask_updates, use_mask=use_mask, perturbation=perturbation)
         lr = 1e-5 + .5*(1e-3-1e-5)*(1+np.cos(np.pi*step/STEPS))
         for k,v in g.items():
             first[k] *= .9
@@ -138,4 +142,6 @@ def fit(tables,seed,draw_batch=draw):
             second[k] += .001*v*v
             p[k] *= 1-lr*1e-4
             p[k] -= lr*(first[k]/(1-.9**step))/(np.sqrt(second[k]/(1-.999**step))+1e-8)
+        if on_step is not None:
+            on_step(step, p)
     return p

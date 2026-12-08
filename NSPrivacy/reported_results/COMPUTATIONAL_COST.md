@@ -1,5 +1,7 @@
 # Computational Cost on CIC-IDS2017
 
+> Archived experiment record. For the current CIC-IDS2017 test experiment, see the [test results](../experiments/cicids2017_service_signatures/TEST_RESULTS.md) and [reproduction commands](../experiments/cicids2017_service_signatures/TEST_REPRODUCTION.md).
+
 Training time and memory are measured per epoch. Inference latency is measured
 per batch. All methods use the same hardware, software environment, batch size,
 and data split.

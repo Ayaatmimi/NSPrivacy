@@ -1,5 +1,7 @@
 # Training Dynamics and Hyperparameter Sensitivity
 
+> Archived experiment record. For the current CIC-IDS2017 test experiment, see the [test results](../experiments/cicids2017_service_signatures/TEST_RESULTS.md) and [reproduction commands](../experiments/cicids2017_service_signatures/TEST_REPRODUCTION.md).
+
 ## Training Dynamics
 
 The mask network is optimized during the first 20 epochs and frozen afterward.

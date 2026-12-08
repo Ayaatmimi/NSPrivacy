@@ -1,5 +1,7 @@
 # PUE Evaluation at Epsilon 0.114
 
+> Archived experiment record. For the current CIC-IDS2017 test experiment, see the [test results](../experiments/cicids2017_service_signatures/TEST_RESULTS.md) and [reproduction commands](../experiments/cicids2017_service_signatures/TEST_REPRODUCTION.md).
+
 The reference weights are \((w_U,w_P,w_E)=(0.4,0.4,0.2)\). They are fixed
 before test evaluation. `U`, `P`, and `E` denote utility, empirical privacy,
 and technical-evidence completeness.

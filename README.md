@@ -8,7 +8,7 @@ Official implementation and experimental companion for:
 **NSPrivacy: A Neuro-Symbolic Framework for Privacy-Preserving Data Classification**  
 Zhi-Jie Wang and Mimuna Mimi
 
-NSPrivacy integrates a differentiable policy engine with private optimization for tabular classification. The policy engine combines latent data minimization, sensitivity-aware non-retention perturbation, and structural representation control. The complete per-record objective is trained with DP-SGD and accounted with Rényi differential privacy (RDP).
+On CIC-IDS2017, NSPrivacy trains a student on synthetic records from privatized counts and applies a service-signature lookup at inference. On MIMIC-IV, training uses private gradient updates. For the held-out CIC-IDS2017 experiment, use the [test training and evaluation commands](NSPrivacy/experiments/cicids2017_service_signatures/TEST_REPRODUCTION.md).
 
 ## Repository structure
 
@@ -52,7 +52,7 @@ python NSPrivacy/experiments/prepare_tabular.py \
 
 The output contains stratified training, validation, and test splits. Preprocessing parameters are fitted on the training split and applied unchanged to the other splits.
 
-## Run NSPrivacy
+## Run the private gradient pipeline
 
 ```bash
 python NSPrivacy/dp_pipeline/train.py \
@@ -74,13 +74,9 @@ python NSPrivacy/dp_pipeline/train.py \
 
 For the five manuscript seeds, use [`run_seeds.py`](NSPrivacy/experiments/run_seeds.py). Each run writes the model state, public configuration, evaluation metrics, and privacy audit record to the selected output directory.
 
-## Reported results
+## CIC-IDS2017 results
 
-The manuscript result records are indexed in [`NSPrivacy/reported_results/RESULTS_INDEX.md`](NSPrivacy/reported_results/RESULTS_INDEX.md). They cover the CIC-IDS2017 and MIMIC-IV comparisons, per-class recall, ablation study, membership-inference evaluation, PUE analysis, hyperparameter sensitivity, training dynamics, and computational cost.
-
-## Follow-up CIC-IDS2017 experiment
-
-The CIC-IDS2017 service-signature classifier reached **98.24% ± 0.17% validation balanced accuracy at ε ≤ 1** and **97.49% ± 0.10% at ε ≤ 0.114**, over the same five seeds and eight classes. These are exploratory validation results for private count-table distillation. See the [matched experiment, per-seed measurements and run logs](NSPrivacy/experiments/cicids2017_service_signatures/#matched-privacy-budgets).
+[Held-out test results and matched training measurements](NSPrivacy/experiments/cicids2017_service_signatures/TEST_RESULTS.md) cover NSPrivacy, the student ablations and the Tab-PE downstream forest. The [validation records](NSPrivacy/experiments/cicids2017_service_signatures/#matched-privacy-budgets) document configuration development on the validation split.
 
 ## Data availability
 

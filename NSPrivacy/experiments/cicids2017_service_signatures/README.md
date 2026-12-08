@@ -1,5 +1,7 @@
 # CIC-IDS2017 service-signature experiment
 
+For the current CIC-IDS2017 test experiment, see the [training and evaluation commands](TEST_REPRODUCTION.md) and [test results](TEST_RESULTS.md).
+
 A service-specific correction to a privately distilled NSPrivacy student achieved **97.49% ± 0.10% validation balanced accuracy** over five fits at a per-fit budget of ε ≤ 0.114 and δ = 0. This follow-up uses a different training mechanism from the manuscript's DP-SGD pipeline. The result is exploratory: the validation split informed feature and model selection across 12 corrections. Performance on a fresh independent holdout remains unmeasured.
 
 | Five-seed validation metric | Earlier calibrated student | Service-specific correction |

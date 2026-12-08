@@ -1,5 +1,7 @@
 # Per-Class Recall on CIC-IDS2017
 
+> Archived experiment record. For the current CIC-IDS2017 test experiment, see the [test results](../experiments/cicids2017_service_signatures/TEST_RESULTS.md) and [reproduction commands](../experiments/cicids2017_service_signatures/TEST_REPRODUCTION.md).
+
 This table reports mean per-class recall at `epsilon = 1.0`, using the same stratified 80/10/10 split and five-seed evaluation as the main CIC-IDS2017 results.
 
 For multiclass classification, balanced accuracy is the macro-average of the per-class recall values. Therefore, the final row reproduces the balanced-accuracy values reported in the main results.

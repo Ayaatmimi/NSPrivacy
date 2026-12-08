@@ -1,5 +1,7 @@
 # Membership-Inference Results on CIC-IDS2017
 
+> Archived experiment record. For the current CIC-IDS2017 test experiment, see the [test results](../experiments/cicids2017_service_signatures/TEST_RESULTS.md) and [reproduction commands](../experiments/cicids2017_service_signatures/TEST_REPRODUCTION.md).
+
 The output-based ML-Doctor attack uses a balanced set of training members and
 held-out nonmembers. Values closer to 0.5 indicate attack performance closer to
 random guessing. `Leakage` is the reported attack advantage.
