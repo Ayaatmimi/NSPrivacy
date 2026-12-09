@@ -90,7 +90,7 @@ def forward(p,x, *, use_mask=True):
     return z@p['h']+p['hb'], (cache,x,m,gate,z)
 
 
-def gradients(p,x,y,target,rng,design,warm, *, use_mask=True, perturbation=.1):
+def gradients(p,x,y,target,rng,design,warm, *, use_mask=True, perturbation=.1, sparse=1e-4):
     clean,(cache,h,m,gate,z) = forward(p,x,use_mask=use_mask)
     r = np.arange(len(y))
     err = softmax(clean,axis=1)
@@ -107,8 +107,8 @@ def gradients(p,x,y,target,rng,design,warm, *, use_mask=True, perturbation=.1):
     dg = dz*h*gate*(1-gate)
     dm = (dg@p['m2'].T)*(m>0)
     if warm:
-        g.update(m2=m.T@dg+1e-4*np.sign(p['m2']),m2b=dg.sum(0),
-                 m1=h.T@dm+1e-4*np.sign(p['m1']),m1b=dm.sum(0))
+        g.update(m2=m.T@dg+sparse*np.sign(p['m2']),m2b=dg.sum(0),
+                 m1=h.T@dm+sparse*np.sign(p['m1']),m1b=dm.sum(0))
     dh = dz*gate + dm@p['m1'].T + (2*design/len(y))*h
     for name,inputs,n,inv,a in reversed(cache):
         du = dh*(a>0)
@@ -123,7 +123,7 @@ def gradients(p,x,y,target,rng,design,warm, *, use_mask=True, perturbation=.1):
 
 
 def fit(tables,seed,draw_batch=draw, *, use_mask=True, perturbation=.1,
-        design=1e-3, mask_updates=240, on_step=None):
+        design=1e-3, mask_updates=240, sparse=1e-4, on_step=None):
     rng = np.random.default_rng(seed)
     p = initialize(rng)
     first = {k:np.zeros_like(v) for k,v in p.items()}
@@ -133,7 +133,7 @@ def fit(tables,seed,draw_batch=draw, *, use_mask=True, perturbation=.1,
     for step in range(1,STEPS+1):
         x,y,target = draw_batch(tables,rng)
         g = gradients(p,x,y,target,rng,design*min(1,step/(STEPS*.2)),
-                      use_mask and step<=mask_updates, use_mask=use_mask, perturbation=perturbation)
+                      use_mask and step<=mask_updates, use_mask=use_mask, perturbation=perturbation, sparse=sparse)
         lr = 1e-5 + .5*(1e-3-1e-5)*(1+np.cos(np.pi*step/STEPS))
         for k,v in g.items():
             first[k] *= .9

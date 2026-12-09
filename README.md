@@ -10,73 +10,25 @@ Zhi-Jie Wang and Mimuna Mimi
 
 On CIC-IDS2017, NSPrivacy trains a student on synthetic records from privatized counts and applies a service-signature lookup at inference. On MIMIC-IV, training uses private gradient updates. For the held-out CIC-IDS2017 experiment, use the [test training and evaluation commands](NSPrivacy/experiments/cicids2017_service_signatures/TEST_REPRODUCTION.md).
 
-## Repository structure
+## Verify the paper
 
-| Path | Contents |
-| --- | --- |
-| [`NSPrivacy/dp_pipeline/`](NSPrivacy/dp_pipeline/) | NSPrivacy model, per-record clipping, Gaussian DP noise, privacy filtering, and RDP accounting |
-| [`NSPrivacy/experiments/`](NSPrivacy/experiments/) | Tabular preprocessing, repeated-seed execution, baseline utilities, membership inference, PUE, bootstrap intervals, and paired tests |
-| [`NSPrivacy/reported_results/`](NSPrivacy/reported_results/) | Result tables and analyses reported in the manuscript |
-| [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Environment, commands, and evaluation workflow |
-| [`DATA.md`](DATA.md) | Dataset access and input preparation |
-| [`MANUSCRIPT_ALIGNMENT.md`](MANUSCRIPT_ALIGNMENT.md) | Paper-to-code map |
-| [`CITATION.cff`](CITATION.cff) | Citation metadata |
-
-## Quick start
+From a clean checkout, run the following with Python 3.12:
 
 ```bash
 git clone https://github.com/Ayaatmimi/NSPrivacy.git
 cd NSPrivacy
-
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r NSPrivacy/requirements.txt
-
-python NSPrivacy/dp_pipeline/smoke_test.py
+python verify_results.py
 ```
 
-The smoke test uses synthetic data and checks the complete private-training path. The GitHub Actions workflow also runs the core and experiment regression tests.
+The command reconstructs the CIC-IDS2017 results from aggregate fit records and checks the displayed values. It requires no datasets or third-party packages. Run `python verify_results.py --print` to see all rows.
 
-## Prepare data
-
-Obtain CIC-IDS2017 or MIMIC-IV from its official source and prepare the derived tabular file described in [`DATA.md`](DATA.md). For a derived CSV:
-
-```bash
-python NSPrivacy/experiments/prepare_tabular.py \
-  --csv path/to/data.csv \
-  --label-column label \
-  --output prepared/data.npz \
-  --seed 42
-```
-
-The output contains stratified training, validation, and test splits. Preprocessing parameters are fitted on the training split and applied unchanged to the other splits.
-
-## Run the private gradient pipeline
-
-```bash
-python NSPrivacy/dp_pipeline/train.py \
-  --data prepared/data.npz \
-  --output outputs/nsprivacy_e0114 \
-  --num-classes 8 \
-  --epsilon 0.114 \
-  --delta 1e-5 \
-  --epochs 100 \
-  --batch-size 256 \
-  --learning-rate 1e-3 \
-  --min-learning-rate 1e-5 \
-  --max-grad-norm 1.0 \
-  --erase-sigma 0.1 \
-  --lambda-sparse 1e-4 \
-  --lambda-design 1e-3 \
-  --warm-epochs 20
-```
-
-For the five manuscript seeds, use [`run_seeds.py`](NSPrivacy/experiments/run_seeds.py). Each run writes the model state, public configuration, evaluation metrics, and privacy audit record to the selected output directory.
-
-## CIC-IDS2017 results
-
-[Held-out test results and matched training measurements](NSPrivacy/experiments/cicids2017_service_signatures/TEST_RESULTS.md) cover NSPrivacy, the student ablations and the Tab-PE downstream forest. The [validation records](NSPrivacy/experiments/cicids2017_service_signatures/#matched-privacy-budgets) document configuration development on the validation split.
+| Reviewer task | Entry point |
+|---|---|
+| Inspect Tables III–IV, VI–IX and Figures 2–4 | [Reconstructed tables and figure values](NSPrivacy/experiments/cicids2017_service_signatures/evidence/MANUSCRIPT_RESULTS.md) |
+| Train NSPrivacy and the baselines from the original flows | [Environment, data and commands](REPRODUCIBILITY.md) |
+| Check how the classifier reached 97.44% | [Matched training runs and fresh-release comparison](NSPrivacy/experiments/cicids2017_service_signatures/TEST_RESULTS.md) |
+| Inspect the MIMIC-IV results and available evidence | [Table V and replication status](NSPrivacy/reported_results/MIMIC_IV_RESULTS.md) |
+| Locate the implementation for a manuscript section | [Paper-to-code map](MANUSCRIPT_ALIGNMENT.md) |
 
 ## Data availability
 

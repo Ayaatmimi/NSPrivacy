@@ -11,3 +11,10 @@ service_results/
 all_validation_per_seed.csv
 validation_summary.csv
 !validation/*.csv
+
+baseline_results/
+cache/
+outputs/
+runtime/
+DPSDA/
+release-*/

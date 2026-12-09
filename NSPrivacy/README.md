@@ -1,5 +1,8 @@
 # NSPrivacy implementation
 
+[Start with the reviewer guide](../REPRODUCIBILITY.md) for the current results and data-specific training commands.
+
+
 This directory contains the model, private-training pipeline, experiment utilities, and manuscript result records.
 
 ## Components

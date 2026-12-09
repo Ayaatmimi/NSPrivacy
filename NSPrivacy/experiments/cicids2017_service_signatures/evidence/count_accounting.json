@@ -1,0 +1,10 @@
+{
+  "epsilon_target": 0.114,
+  "delta": 0,
+  "partition_epsilon": {
+    "common": 0.11397417366095071,
+    "rare": 0.11399731620866614,
+    "calibration": 0.11397722418755313
+  },
+  "per_fit_bound": 0.11399731620866614
+}

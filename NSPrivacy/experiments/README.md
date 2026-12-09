@@ -1,5 +1,8 @@
 # Experiment Utilities
 
+For the CIC-IDS2017 manuscript experiment, use the [reviewer guide](../../REPRODUCIBILITY.md). The scripts described below are general-purpose utilities.
+
+
 This directory contains the public preprocessing and evaluation utilities used with the NSPrivacy training pipeline.
 
 - [`prepare_tabular.py`](prepare_tabular.py) creates stratified 80/10/10 splits, fits preprocessing on the training split, and records balanced class weights.

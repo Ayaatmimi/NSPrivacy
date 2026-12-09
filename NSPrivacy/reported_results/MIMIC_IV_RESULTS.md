@@ -1,8 +1,6 @@
 # Reported Results on MIMIC-IV
 
-These are the frozen results reported in the IEEE TKDE manuscript. They represent the original experimental records and must not be overwritten by later development or verification runs.
-
-The task is binary in-hospital mortality prediction. Results are means over five seeds. The reported uncertainty values are 95% bootstrap confidence intervals based on 1,000 bootstrap resamples.
+Table V reports five-fit results for in-hospital mortality. The accuracy column includes the reported 95% bootstrap interval. These are manuscript transcriptions. The original cohort code, per-fit records and inputs for the membership attack and bootstrap interval were unavailable for independent replay. The [reviewer guide](../../REPRODUCIBILITY.md#mimic-iv) describes how to check genuine local runs.
 
 | Method            | Accuracy (%) | AUROC |  Epsilon | MIA AUC |
 | ----------------- | -----------: | ----: | -------: | ------: |

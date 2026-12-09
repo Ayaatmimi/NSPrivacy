@@ -47,7 +47,17 @@ def trajectory(args):
         targets[np.isin(raw[:, 0], np.log1p(np.array(ports, float)).astype("f"))] = names.index(label)
     keys = key(raw, fields, targets, names, "service_2048", 2048)
     codes, widths = encode(raw, False)
-    options = SETTINGS[args.setting]
+    options = SETTINGS[args.setting].copy()
+    varied = {}
+    if args.sweep:
+        name, value = args.sweep
+        value = float(value)
+        if args.setting != "full" or name not in ("sparse", "design", "warm"):
+            raise ValueError("--sweep requires full and one of sparse, design, warm")
+        if not np.isfinite(value) or value < 0 or (name == "warm" and (not value.is_integer() or value > net.STEPS)):
+            raise ValueError("Invalid sweep value")
+        options["mask_updates" if name == "warm" else name] = value
+        varied = dict(parameter=name, value=value)
     record(event="start", split="test", support=np.bincount(labels).tolist(),
            epsilon=args.epsilon, setting=args.setting, seed=args.seed)
     base = args.release / "base"
@@ -57,7 +67,7 @@ def trajectory(args):
         counts, totals = lookup["table"], lookup["totals"]
 
     def observe(step, weights):
-        if step not in STEPS:
+        if step not in STEPS or (varied and step != net.STEPS):
             return
         scores = []
         first = np.zeros(64)
@@ -78,11 +88,12 @@ def trajectory(args):
         disp = np.sqrt(np.maximum(0, variance)).mean()
         record(event="evaluation", step=step, seed=args.seed, setting=args.setting,
                epsilon=args.epsilon, BA_pct=summary["BA_pct"], MIA_AUC=summary["MIA_AUC"],
-               dispersion=float(disp), confusion=cm.tolist())
+               dispersion=float(disp), confusion=cm.tolist(), macro_F1=summary["macro_F1"],
+               macro_AUROC=summary["macro_AUROC"], **varied)
 
     weights = net.fit(tree, args.seed, draw_batch=lambda model, rng: model.draw(rng),
                       on_step=observe, **options)
-    if args.setting == "full":
+    if args.setting == "full" and not varied:
         with np.load(base / f"model_{args.seed}.npz") as saved:
             maximum = max(float(np.max(np.abs(weights[k] - saved[k]))) for k in saved.files)
         record(event="checkpoint_comparison", seed=args.seed, max_abs_parameter_difference=maximum)
@@ -94,6 +105,8 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--epsilon", type=float, choices=(1., .114), required=True)
     parser.add_argument("--setting", choices=SETTINGS, required=True)
+    parser.add_argument("--sweep", nargs=2, metavar=("PARAMETER", "VALUE"),
+                        help="Vary one sensitivity setting and score the final student")
     parser.add_argument("--seed", choices=net.SEEDS, type=int, required=True)
     with threadpool_limits(limits=1):
         trajectory(parser.parse_args())

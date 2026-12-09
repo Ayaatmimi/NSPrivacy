@@ -467,6 +467,7 @@ def evaluate(
     target = torch.cat(targets).numpy()
     prediction = probability.argmax(axis=1)
     result = {
+        "accuracy": float((target == prediction).mean()),
         "balanced_accuracy": float(balanced_accuracy_score(target, prediction)),
         "macro_f1": float(f1_score(target, prediction, average="macro")),
     }

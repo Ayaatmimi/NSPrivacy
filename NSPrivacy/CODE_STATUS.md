@@ -1,6 +1,6 @@
 # Implementation notes
 
-The `dp_pipeline/` directory implements the NSPrivacy private-training procedure.
+This page describes private gradient training. The [CIC-IDS2017 reviewer guide](../REPRODUCIBILITY.md) covers count releases and synthetic-student training.
 
 ## Training pipeline
 
@@ -23,7 +23,7 @@ The implementation includes:
 
 ## Result artifacts
 
-The Markdown files in `reported_results/` contain the values reported in the manuscript.
+The [result index](reported_results/RESULTS_INDEX.md) gives the evidence available for each dataset.
 
 The `experiments/` directory contains leakage-safe tabular preprocessing, the
 five-seed launcher, non-private references, an output-based membership attack,
